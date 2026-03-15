@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "studentTable")  // * Table Can be created from the app from here itself, No need to create it manually from the Database, If we dont write table annotation then by default class name is considered as Table Name
+@Table(name = "student_table")  // * Table Can be created from the app from here itself, No need to create it manually from the Database, If we dont write table annotation then by default class name is considered as Table Name
 public class Student {
   @Id   // * This Annotation is used to specify that id is Primary Key now, We can also add one more Annotation as Column and specify column name, But if we don't give any column name then by default variable name is considered as column name, here id will be the column name (Similar Analogy to the @Table Annotation) 
   @Column(name = "Id")
@@ -35,10 +35,6 @@ public class Student {
     return id;
   }
 
-  public void setId(Integer id) {
-    this.id = id;
-  }
-
   public String getName() {
     return name;
   }
@@ -59,5 +55,4 @@ public class Student {
   public String toString() {
     return "Student [id=" + id + ", name=" + name + ", city=" + city + "]";
   }
-  
 }

@@ -28,12 +28,10 @@ public class App {
     // ^ Step 5: Begin Transaction Within Session
     // Transaction transaction = session.beginTransaction();
 
-    // ^ Step 6: Make an Object From the Entity and add it to the Database using the
-    // session
+    // ^ Step 6: Make an Object From the Entity and add it to the Database using the session
     // Student student = new Student("Rugved", "Mumbai");
     // session.persist(student);
-    // * This is the only step which differentiates Hibernate and JDBC as in
-    // Hibernate we can save the entire Object
+    // * This is the only step which differentiates Hibernate and JDBC as in Hibernate we can save the entire Object
 
     // ^ Step 7: Perform Transaction Operations
     // transaction.commit();
@@ -43,10 +41,10 @@ public class App {
     // session.close();
 
     // * Standard Modern Approach (Hibernate 6+)
-    Transaction tx = null;  
+    Transaction tx = null;
     try (Session session = HibernateUtil.getSessionFactory().openSession()) {
       tx = session.beginTransaction();
-      Student student = new Student("Dada", "Pune");
+      Student student = new Student("Rugved Raorane", "Mumbai");
       session.persist(student);
       tx.commit();
     } catch (Exception e) {
@@ -59,4 +57,5 @@ public class App {
     }
     com.mysql.cj.jdbc.AbandonedConnectionCleanupThread.checkedShutdown();
   }
+  
 }
